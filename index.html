@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UMS GLOBAL COSULTING SERVICES- PVT LTD</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+ *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+ 
+ :root {
+   --ink: #0a0d14;
+   --paper: #f5f3ee;
+   --mid: #8a8a8a;
+   --accent: #e8421a;
+   --accent2: #1a4de8;
+   --light-border: #e0ddd6;
+   --card-bg: #ffffff;
+ }
+ 
+ html { scroll-behavior: smooth; }
+ 
+ body {
+   font-family: 'DM Sans', sans-serif;
+   background: var(--paper);
+   color: var(--ink);
+   overflow-x: hidden;
+   cursor: none;
+ }
+ 
+ /* Custom cursor */
+ .cursor {
+   width: 12px; height: 12px;
+   background: var(--accent);
+   border-radius: 50%;
+   position: fixed; top: 0; left: 0;
+   pointer-events: none; z-index: 9999;
+   transition: transform 0.15s ease;
+   mix-blend-mode: multiply;
+ }
+ .cursor-ring {
+   width: 36px; height: 36px;
+   border: 1.5px solid var(--ink);
+   border-radius: 50%;
+   position: fixed; top: 0; left: 0;
+   pointer-events: none; z-index: 9998;
+   transition: all 0.25s ease;
+ }
+ 
+ /* Nav */
+ nav {
+   position: fixed; top: 0; width: 100%; z-index: 100;
+   display: flex; align-items: center; justify-content: space-between;
+   padding: 20px 60px;
+   background: var(--paper);
+   border-bottom: 1px solid var(--light-border);
+   backdrop-filter: blur(10px);
+ }
+ .logo {
+   font-family: 'Syne', sans-serif;
+   font-weight: 800; font-size: 1.35rem;
+   letter-spacing: -0.02em;
+   color: var(--ink);
+   text-decoration: none;
+ }
+ .logo span { color: var(--accent); }
+ nav ul {
+   display: flex; gap: 40px; list-style: none;
+ }
+ nav ul a {
+   text-decoration: none; color: var(--ink);
+   font-size: 0.88rem; font-weight: 500;
+   letter-spacing: 0.02em;
+   opacity: 0.65;
+   transition: opacity 0.2s;
+ }
+ nav ul a:hover { opacity: 1; }
+ .nav-cta {
+   background: var(--ink);
+   color: var(--paper) !important;
+   opacity: 1 !important;
+   padding: 10px 22px;
+   border-radius: 2px;
+   font-size: 0.85rem !important;
+   transition: background 0.2s !important;
+ }
+ .nav-cta:hover { background: var(--accent) !important; color: white !important; }
+ 
+ /* Hero */
+ .hero {
+   min-height: 100vh;
+   display: grid;
+   grid-template-columns: 1fr 1fr;
+   padding-top: 80px;
+   position: relative;
+   overflow: hidden;
+ }
+ .hero-left {
+   padding: 100px 60px 80px;
+   display: flex; flex-direction: column; justify-content: center;
+   position: relative; z-index: 2;
+ }
+ .hero-tag {
+   display: inline-flex; align-items: center; gap: 8px;
+   font-size: 0.75rem; font-weight: 500; letter-spacing: 0.12em;
+   text-transform: uppercase; color: var(--mid);
+   margin-bottom: 28px;
+ }
+ .hero-tag::before {
+   content: ''; display: block;
+   width: 24px; height: 1.5px;
+   background: var(--accent);
+ }
+ h1 {
+   font-family: 'Syne', sans-serif;
+   font-size: clamp(3rem, 5vw, 5.2rem);
+   font-weight: 800;
+   line-height: 1.0;
+   letter-spacing: -0.03em;
+   margin-bottom: 28px;
+ }
+ h1 em {
+   font-style: normal;
+   color: var(--accent);
+   position: relative;
+   display: inline-block;
+ }
+ h1 em::after {
+   content: '';
+   position: absolute; bottom: 4px; left: 0; right: 0;
+   height: 3px;
+   background: var(--accent);
+   opacity: 0.3;
+ }
+ .hero-desc {
+   font-size: 1.08rem; line-height: 1.7;
+   color: #444;
+   max-width: 440px;
+   margin-bottom: 44px;
+   font-weight: 300;
+ }
+ .hero-ctas {
+   display: flex; gap: 16px; align-items: center;
+ }
+ .btn-primary {
+   background: var(--ink);
+   color: var(--paper);
+   padding: 15px 32px;
+   font-family: 'DM Sans', sans-serif;
+   font-size: 0.9rem; font-weight: 500;
+   border: none; border-radius: 2px;
+   cursor: none;
+   transition: background 0.2s, transform 0.15s;
+   text-decoration: none; display: inline-block;
+ }
+ .btn-primary:hover { background: var(--accent); transform: translateY(-1px); }
+ .btn-outline {
+   color: var(--ink);
+   padding: 15px 32px;
+   font-family: 'DM Sans', sans-serif;
+   font-size: 0.9rem; font-weight: 500;
+   border: 1.5px solid var(--ink);
+   border-radius: 2px;
+   cursor: none;
+   transition: all 0.2s;
+   text-decoration: none; display: inline-block;
+ }
+ .btn-outline:hover { background: var(--ink); color: var(--paper); }
+ 
+ .hero-stats {
+   display: flex; gap: 40px;
+   margin-top: 60px;
+   padding-top: 40px;
+   border-top: 1px solid var(--light-border);
+ }
+ .stat-num {
+   font-family: 'Syne', sans-serif;
+   font-size: 2.2rem; font-weight: 800;
+   letter-spacing: -0.03em;
+   color: var(--ink);
+ }
+ .stat-num span { color: var(--accent); }
+ .stat-label {
+   font-size: 0.78rem; color: var(--mid);
+   letter-spacing: 0.05em; text-transform: uppercase;
+   margin-top: 2px;
+ }
+ 
+ .hero-right {
+   position: relative;
+   background: var(--ink);
+   overflow: hidden;
+ }
+ .hero-grid {
+   position: absolute; inset: 0;
+   background-image:
+     linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+     linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+   background-size: 48px 48px;
+ }
+ .hero-visual {
+   position: absolute; inset: 0;
+   display: flex; align-items: center; justify-content: center;
+ }
+ .orb {
+   width: 340px; height: 340px;
+   border-radius: 50%;
+   background: radial-gradient(circle at 35% 35%, #e8421a44, #1a4de822 60%, transparent 80%);
+   animation: pulse 4s ease-in-out infinite;
+ }
+ @keyframes pulse {
+   0%, 100% { transform: scale(1); opacity: 0.7; }
+   50% { transform: scale(1.08); opacity: 1; }
+ }
+ .floating-tags {
+   position: absolute; inset: 0;
+   pointer-events: none;
+ }
+ .ftag {
+   position: absolute;
+   background: rgba(255,255,255,0.07);
+   border: 1px solid rgba(255,255,255,0.12);
+   color: rgba(255,255,255,0.7);
+   padding: 8px 16px;
+   font-size: 0.75rem;
+   letter-spacing: 0.06em;
+   text-transform: uppercase;
+   border-radius: 2px;
+   backdrop-filter: blur(10px);
+   animation: float 6s ease-in-out infinite;
+ }
+ .ftag:nth-child(1) { top: 20%; left: 10%; animation-delay: 0s; }
+ .ftag:nth-child(2) { top: 35%; right: 12%; animation-delay: -2s; }
+ .ftag:nth-child(3) { bottom: 30%; left: 15%; animation-delay: -1s; }
+ .ftag:nth-child(4) { bottom: 20%; right: 18%; animation-delay: -3s; }
+ .ftag:nth-child(5) { top: 60%; left: 30%; animation-delay: -4s; }
+ @keyframes float {
+   0%, 100% { transform: translateY(0); }
+   50% { transform: translateY(-12px); }
+ }
+ 
+ /* Section base */
+ section { padding: 120px 60px; }
+ 
+ .section-tag {
+   font-size: 0.72rem; font-weight: 500;
+   letter-spacing: 0.14em; text-transform: uppercase;
+   color: var(--accent);
+   display: flex; align-items: center; gap: 10px;
+   margin-bottom: 20px;
+ }
+ .section-tag::before {
+   content: ''; width: 20px; height: 1.5px;
+   background: var(--accent);
+ }
+ h2 {
+   font-family: 'Syne', sans-serif;
+   font-size: clamp(2rem, 3.5vw, 3.2rem);
+   font-weight: 800;
+   letter-spacing: -0.03em;
+   line-height: 1.1;
+   margin-bottom: 20px;
+ }
+ 
+ /* Services */
+ .services { background: var(--card-bg); }
+ .services-header {
+   display: grid; grid-template-columns: 1fr 1fr;
+   gap: 60px; align-items: end;
+   margin-bottom: 80px;
+ }
+ .services-intro {
+   font-size: 1rem; line-height: 1.75;
+   color: #555; font-weight: 300;
+ }
+ .services-grid {
+   display: grid;
+   grid-template-columns: repeat(3, 1fr);
+   gap: 2px;
+   background: var(--light-border);
+   border: 1px solid var(--light-border);
+ }
+ .service-card {
+   background: var(--card-bg);
+   padding: 48px 40px;
+   position: relative;
+   overflow: hidden;
+   transition: background 0.3s;
+ }
+ .service-card::before {
+   content: '';
+   position: absolute; top: 0; left: 0; right: 0;
+   height: 2px;
+   background: var(--accent);
+   transform: scaleX(0);
+   transition: transform 0.3s ease;
+   transform-origin: left;
+ }
+ .service-card:hover::before { transform: scaleX(1); }
+ .service-card:hover { background: #fafaf8; }
+ .service-icon {
+   width: 48px; height: 48px;
+   border: 1.5px solid var(--light-border);
+   border-radius: 4px;
+   display: flex; align-items: center; justify-content: center;
+   margin-bottom: 28px;
+   font-size: 1.3rem;
+   transition: border-color 0.3s, background 0.3s;
+ }
+ .service-card:hover .service-icon {
+   border-color: var(--accent);
+   background: #fff5f2;
+ }
+ .service-num {
+   position: absolute; top: 40px; right: 36px;
+   font-family: 'Syne', sans-serif;
+   font-size: 0.72rem; font-weight: 700;
+   color: var(--light-border);
+   letter-spacing: 0.1em;
+ }
+ .service-card h3 {
+   font-family: 'Syne', sans-serif;
+   font-size: 1.2rem; font-weight: 700;
+   margin-bottom: 14px;
+   letter-spacing: -0.01em;
+ }
+ .service-card p {
+   font-size: 0.9rem; line-height: 1.7;
+   color: #666; font-weight: 300;
+ }
+ 
+ /* Staffing */
+ .staffing {
+   background: var(--ink);
+   color: var(--paper);
+ }
+ .staffing .section-tag { color: #e8421a; }
+ .staffing .section-tag::before { background: #e8421a; }
+ .staffing-inner {
+   display: grid; grid-template-columns: 1fr 1.4fr;
+   gap: 100px; align-items: center;
+ }
+ .staffing h2 { color: var(--paper); }
+ .staffing-desc {
+   font-size: 1rem; line-height: 1.75;
+   color: rgba(255,255,255,0.6);
+   font-weight: 300;
+   margin-bottom: 36px;
+ }
+ .roles-grid {
+   display: grid; grid-template-columns: 1fr 1fr;
+   gap: 12px;
+ }
+ .role-pill {
+   display: flex; align-items: center; gap: 12px;
+   padding: 16px 20px;
+   border: 1px solid rgba(255,255,255,0.1);
+   border-radius: 2px;
+   font-size: 0.85rem;
+   color: rgba(255,255,255,0.8);
+   transition: border-color 0.2s, background 0.2s;
+   cursor: default;
+ }
+ .role-pill:hover {
+   border-color: var(--accent);
+   background: rgba(232,66,26,0.08);
+ }
+ .role-dot {
+   width: 6px; height: 6px;
+   border-radius: 50%;
+   background: var(--accent);
+   flex-shrink: 0;
+ }
+ .staffing-process {
+   margin-top: 48px;
+   display: flex; flex-direction: column; gap: 0;
+ }
+ .process-step {
+   display: flex; gap: 24px;
+   padding: 28px 0;
+   border-bottom: 1px solid rgba(255,255,255,0.08);
+   align-items: flex-start;
+ }
+ .process-step:first-child { border-top: 1px solid rgba(255,255,255,0.08); }
+ .step-num {
+   font-family: 'Syne', sans-serif;
+   font-size: 0.72rem; font-weight: 700;
+   color: var(--accent);
+   letter-spacing: 0.1em;
+   padding-top: 3px;
+   flex-shrink: 0;
+ }
+ .step-content h4 {
+   font-family: 'Syne', sans-serif;
+   font-size: 0.95rem; font-weight: 700;
+   color: var(--paper);
+   margin-bottom: 6px;
+ }
+ .step-content p {
+   font-size: 0.85rem; color: rgba(255,255,255,0.5);
+   line-height: 1.6; font-weight: 300;
+ }
+ 
+ /* Industries */
+ .industries { background: var(--paper); }
+ .industries-header {
+   display: grid; grid-template-columns: 1fr 1fr;
+   gap: 60px; align-items: end;
+   margin-bottom: 60px;
+ }
+ .industries-intro { font-size: 1rem; color: #555; line-height: 1.75; font-weight: 300; }
+ .industries-list {
+   display: grid; grid-template-columns: repeat(4, 1fr);
+   gap: 16px;
+ }
+ .industry-item {
+   padding: 32px 28px;
+   background: white;
+   border: 1px solid var(--light-border);
+   border-radius: 2px;
+   transition: all 0.25s;
+   cursor: default;
+ }
+ .industry-item:hover {
+   transform: translateY(-4px);
+   box-shadow: 0 12px 32px rgba(0,0,0,0.08);
+   border-color: var(--accent);
+ }
+ .industry-icon { font-size: 1.8rem; margin-bottom: 16px; }
+ .industry-item h4 {
+   font-family: 'Syne', sans-serif;
+   font-size: 0.95rem; font-weight: 700;
+   letter-spacing: -0.01em;
+ }
+ 
+ /* Why us */
+ .why {
+   background: #0a0d14;
+   color: white;
+   position: relative;
+   overflow: hidden;
+ }
+ .why::before {
+   content: '';
+   position: absolute;
+   top: -200px; right: -200px;
+   width: 600px; height: 600px;
+   background: radial-gradient(circle, rgba(26,77,232,0.15) 0%, transparent 70%);
+   pointer-events: none;
+ }
+ .why-inner {
+   display: grid; grid-template-columns: 1fr 1fr;
+   gap: 100px; align-items: center;
+ }
+ .why h2 { color: white; }
+ .why .section-tag { color: #1a4de8; }
+ .why .section-tag::before { background: #1a4de8; }
+ .why-desc {
+   font-size: 1rem; line-height: 1.75;
+   color: rgba(255,255,255,0.55);
+   font-weight: 300;
+   margin-bottom: 36px;
+ }
+ .features-list {
+   display: flex; flex-direction: column; gap: 20px;
+ }
+ .feature-item {
+   display: flex; gap: 16px; align-items: flex-start;
+ }
+ .feature-check {
+   width: 22px; height: 22px;
+   border-radius: 50%;
+   background: rgba(26,77,232,0.2);
+   border: 1px solid rgba(26,77,232,0.4);
+   display: flex; align-items: center; justify-content: center;
+   font-size: 0.7rem; color: #6b94f0;
+   flex-shrink: 0; margin-top: 2px;
+ }
+ .feature-item p {
+   font-size: 0.9rem; color: rgba(255,255,255,0.65);
+   line-height: 1.6; font-weight: 300;
+ }
+ .feature-item strong {
+   color: white; font-weight: 500;
+ }
+ .metrics-grid {
+   display: grid; grid-template-columns: 1fr 1fr;
+   gap: 2px; background: rgba(255,255,255,0.06);
+   border: 1px solid rgba(255,255,255,0.06);
+ }
+ .metric-box {
+   background: rgba(255,255,255,0.03);
+   padding: 40px 36px;
+   transition: background 0.2s;
+ }
+ .metric-box:hover { background: rgba(255,255,255,0.06); }
+ .metric-big {
+   font-family: 'Syne', sans-serif;
+   font-size: 3rem; font-weight: 800;
+   letter-spacing: -0.04em;
+   line-height: 1;
+   margin-bottom: 8px;
+   color: white;
+ }
+ .metric-big span { color: var(--accent); }
+ .metric-desc {
+   font-size: 0.82rem;
+   color: rgba(255,255,255,0.4);
+   line-height: 1.5;
+ }
+ 
+ /* Testimonials */
+ .testimonials { background: white; }
+ .testimonials h2 { text-align: center; margin-bottom: 16px; }
+ .section-tag-center {
+   display: flex; justify-content: center;
+   font-size: 0.72rem; font-weight: 500;
+   letter-spacing: 0.14em; text-transform: uppercase;
+   color: var(--accent); margin-bottom: 20px;
+   gap: 10px; align-items: center;
+ }
+ .section-tag-center::before, .section-tag-center::after {
+   content: ''; flex: 1; max-width: 40px; height: 1.5px;
+   background: var(--accent);
+ }
+ .t-sub {
+   text-align: center; font-size: 1rem;
+   color: #666; font-weight: 300; margin-bottom: 64px;
+ }
+ .testimonials-grid {
+   display: grid; grid-template-columns: repeat(3, 1fr);
+   gap: 24px;
+ }
+ .t-card {
+   padding: 40px 36px;
+   border: 1px solid var(--light-border);
+   border-radius: 2px;
+   position: relative;
+   transition: transform 0.25s, box-shadow 0.25s;
+ }
+ .t-card:hover {
+   transform: translateY(-4px);
+   box-shadow: 0 16px 40px rgba(0,0,0,0.08);
+ }
+ .t-quote {
+   font-size: 2.5rem;
+   font-family: Georgia, serif;
+   color: var(--accent);
+   line-height: 1;
+   margin-bottom: 20px;
+ }
+ .t-text {
+   font-size: 0.9rem; line-height: 1.75;
+   color: #555; font-weight: 300;
+   margin-bottom: 28px;
+ }
+ .t-author {
+   display: flex; gap: 14px; align-items: center;
+   border-top: 1px solid var(--light-border);
+   padding-top: 20px;
+ }
+ .t-avatar {
+   width: 40px; height: 40px;
+   border-radius: 50%;
+   background: var(--ink);
+   display: flex; align-items: center; justify-content: center;
+   font-family: 'Syne', sans-serif;
+   font-size: 0.8rem; font-weight: 700; color: white;
+   flex-shrink: 0;
+ }
+ .t-name {
+   font-weight: 600; font-size: 0.88rem;
+   margin-bottom: 2px;
+ }
+ .t-role { font-size: 0.78rem; color: var(--mid); }
+ 
+ /* CTA */
+ .cta-section {
+   background: var(--accent);
+   padding: 100px 60px;
+   display: grid; grid-template-columns: 1fr 1fr;
+   gap: 60px; align-items: center;
+ }
+ .cta-section h2 {
+   font-size: clamp(2rem, 3vw, 3rem);
+   color: white;
+   margin: 0;
+ }
+ .cta-section p {
+   color: rgba(255,255,255,0.8);
+   font-size: 1rem; line-height: 1.7;
+   font-weight: 300; margin-bottom: 32px;
+ }
+ .btn-white {
+   background: white;
+   color: var(--accent);
+   padding: 15px 32px;
+   font-family: 'DM Sans', sans-serif;
+   font-size: 0.9rem; font-weight: 600;
+   border: none; border-radius: 2px;
+   cursor: none;
+   transition: transform 0.15s, box-shadow 0.15s;
+   text-decoration: none; display: inline-block;
+ }
+ .btn-white:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,0,0,0.15); }
+ 
+ /* Footer */
+ footer {
+   background: var(--ink);
+   color: rgba(255,255,255,0.5);
+   padding: 80px 60px 40px;
+ }
+ .footer-top {
+   display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+   gap: 60px; margin-bottom: 60px;
+ }
+ .footer-brand .logo { color: white; font-size: 1.4rem; display: block; margin-bottom: 16px; }
+ .footer-brand p {
+   font-size: 0.85rem; line-height: 1.7;
+   color: rgba(255,255,255,0.4);
+ }
+ .footer-col h5 {
+   font-family: 'Syne', sans-serif;
+   font-size: 0.78rem; font-weight: 700;
+   letter-spacing: 0.1em; text-transform: uppercase;
+   color: white; margin-bottom: 20px;
+ }
+ .footer-col ul { list-style: none; }
+ .footer-col ul li { margin-bottom: 10px; }
+ .footer-col ul a {
+   color: rgba(255,255,255,0.4);
+   text-decoration: none; font-size: 0.85rem;
+   transition: color 0.2s;
+ }
+ .footer-col ul a:hover { color: white; }
+ .footer-bottom {
+   border-top: 1px solid rgba(255,255,255,0.08);
+   padding-top: 32px;
+   display: flex; justify-content: space-between; align-items: center;
+   font-size: 0.8rem;
+ }
+ 
+ /* Animations */
+ .fade-up {
+   opacity: 0;
+   transform: translateY(30px);
+   transition: opacity 0.7s ease, transform 0.7s ease;
+ }
+ .fade-up.visible {
+   opacity: 1; transform: translateY(0);
+ }
+ 
+ @media (max-width: 1024px) {
+   nav { padding: 18px 30px; }
+   nav ul { gap: 24px; }
+   .hero { grid-template-columns: 1fr; }
+   .hero-right { display: none; }
+   .hero-left { padding: 100px 30px 60px; }
+   section { padding: 80px 30px; }
+   .services-header, .staffing-inner, .industries-header,
+   .why-inner, .cta-section { grid-template-columns: 1fr; gap: 40px; }
+   .services-grid, .testimonials-grid { grid-template-columns: 1fr 1fr; }
+   .industries-list { grid-template-columns: repeat(2, 1fr); }
+   .footer-top { grid-template-columns: 1fr 1fr; gap: 40px; }
+ }
+ 
+ @media (max-width: 640px) {
+   nav ul { display: none; }
+   h1 { font-size: 2.6rem; }
+   .services-grid, .testimonials-grid, .industries-list,
+   .roles-grid, .metrics-grid { grid-template-columns: 1fr; }
+   .hero-stats { flex-direction: column; gap: 24px; }
+ }
+</style>
+</head>
+<body>
+ 
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+ 
+<!-- NAV -->
+<nav>
+ <a href="#" class="logo">UMS GLOBAL CONSULTING<span>PVT LTD</span></a>
+ <ul>
+   <li><a href="#services">Services</a></li>
+   <li><a href="#staffing">Staffing</a></li>
+   <li><a href="#industries">Industries</a></li>
+   <li><a href="#about">About</a></li>
+   <li><a href="#contact" class="nav-cta">Get Started</a></li>
+ </ul>
+</nav>
+ 
+<!-- HERO -->
+<section class="hero" id="home">
+ <div class="hero-left">
+   <div class="hero-tag">Technology Partners Since 2008</div>
+   <h1>We Build<br>Teams That<br><em>Deliver</em></h1>
+   <p class="hero-desc">
+     NexCore Solutions bridges the gap between technology ambition and execution — through expert IT consulting and precision talent placement.
+   </p>
+   <div class="hero-ctas">
+     <a href="#contact" class="btn-primary">Work With Us</a>
+     <a href="#services" class="btn-outline">Our Services</a>
+   </div>
+   <div class="hero-stats">
+     <div>
+       <div class="stat-num">500<span>+</span></div>
+       <div class="stat-label">Clients Served</div>
+     </div>
+     <div>
+       <div class="stat-num">98<span>%</span></div>
+       <div class="stat-label">Retention Rate</div>
+     </div>
+     <div>
+       <div class="stat-num">16<span>yr</span></div>
+       <div class="stat-label">In Business</div>
+     </div>
+   </div>
+ </div>
+ <div class="hero-right">
+   <div class="hero-grid"></div>
+   <div class="hero-visual">
+     <div class="orb"></div>
+   </div>
+   <div class="floating-tags">
+     <div class="ftag">Cloud Architecture</div>
+     <div class="ftag">DevOps</div>
+     <div class="ftag">Cybersecurity</div>
+     <div class="ftag">AI & ML</div>
+     <div class="ftag">Enterprise IT</div>
+   </div>
+ </div>
+</section>
+ 
+<!-- SERVICES -->
+<section class="services fade-up" id="services">
+ <div class="services-header">
+   <div>
+     <div class="section-tag">What We Do</div>
+     <h2>End-to-End IT Consulting Services</h2>
+   </div>
+   <p class="services-intro">
+     From digital transformation strategy to day-to-day infrastructure management, our consultants bring deep technical expertise and real-world execution experience to every engagement.
+   </p>
+ </div>
+ <div class="services-grid">
+   <div class="service-card fade-up">
+     <div class="service-icon">☁️</div>
+     <div class="service-num">01</div>
+     <h3>Cloud Migration & Architecture</h3>
+     <p>Design, migrate, and optimize your cloud infrastructure on AWS, Azure, or GCP. We deliver resilient, scalable architectures aligned with your business goals.</p>
+   </div>
+   <div class="service-card fade-up">
+     <div class="service-icon">🔒</div>
+     <div class="service-num">02</div>
+     <h3>Cybersecurity & Compliance</h3>
+     <p>Protect your assets with comprehensive security assessments, zero-trust frameworks, and ongoing compliance management for SOC 2, HIPAA, and ISO 27001.</p>
+   </div>
+   <div class="service-card fade-up">
+     <div class="service-icon">⚙️</div>
+     <div class="service-num">03</div>
+     <h3>DevOps & Automation</h3>
+     <p>Accelerate delivery pipelines with CI/CD implementation, infrastructure-as-code, and platform engineering. Ship faster, break less, recover instantly.</p>
+   </div>
+   <div class="service-card fade-up">
+     <div class="service-icon">🤖</div>
+     <div class="service-num">04</div>
+     <h3>AI & Data Engineering</h3>
+     <p>Turn raw data into competitive advantage. We build ML pipelines, data lakehouses, and AI-powered applications that drive measurable outcomes.</p>
+   </div>
+   <div class="service-card fade-up">
+     <div class="service-icon">🖥️</div>
+     <div class="service-num">05</div>
+     <h3>Managed IT Services</h3>
+     <p>24/7 monitoring, helpdesk support, and proactive maintenance for your entire IT environment — so your team can focus on what matters most.</p>
+   </div>
+   <div class="service-card fade-up">
+     <div class="service-icon">📐</div>
+     <div class="service-num">06</div>
+     <h3>Digital Transformation</h3>
+     <p>Strategic roadmapping, legacy modernization, and change management to help enterprises navigate large-scale technology transitions with confidence.</p>
+   </div>
+ </div>
+</section>
+ 
+<!-- STAFFING -->
+<section class="staffing fade-up" id="staffing">
+ <div class="staffing-inner">
+   <div>
+     <div class="section-tag">IT Staffing</div>
+     <h2>The Right Talent, Right Now</h2>
+     <p class="staffing-desc">
+       Whether you need a single specialist or an entire delivery team, our talent network spans 12,000+ vetted IT professionals across contract, contract-to-hire, and direct placement models.
+     </p>
+     <a href="#contact" class="btn-primary">Request Talent</a>
+     <div class="staffing-process">
+       <div class="process-step">
+         <span class="step-num">01</span>
+         <div class="step-content">
+           <h4>Intake & Requirements</h4>
+           <p>We work with your hiring managers to understand technical requirements, culture fit, and timelines.</p>
+         </div>
+       </div>
+       <div class="process-step">
+         <span class="step-num">02</span>
+         <div class="step-content">
+           <h4>Candidate Matching</h4>
+           <p>Our recruiters tap our pre-vetted network and active pipeline to surface top candidates within 48–72 hours.</p>
+         </div>
+       </div>
+       <div class="process-step">
+         <span class="step-num">03</span>
+         <div class="step-content">
+           <h4>Technical Screening</h4>
+           <p>Every candidate passes technical assessments and reference checks before you see their profile.</p>
+         </div>
+       </div>
+       <div class="process-step">
+         <span class="step-num">04</span>
+         <div class="step-content">
+           <h4>Placement & Onboarding</h4>
+           <p>We manage offers, contracting, and onboarding logistics — you just say "yes" to the right person.</p>
+         </div>
+       </div>
+     </div>
+   </div>
+   <div>
+     <div class="roles-grid">
+       <div class="role-pill"><span class="role-dot"></span>Software Engineers</div>
+       <div class="role-pill"><span class="role-dot"></span>Cloud Architects</div>
+       <div class="role-pill"><span class="role-dot"></span>Data Scientists</div>
+       <div class="role-pill"><span class="role-dot"></span>DevOps Engineers</div>
+       <div class="role-pill"><span class="role-dot"></span>Cybersecurity Analysts</div>
+       <div class="role-pill"><span class="role-dot"></span>IT Project Managers</div>
+       <div class="role-pill"><span class="role-dot"></span>QA Engineers</div>
+       <div class="role-pill"><span class="role-dot"></span>Systems Administrators</div>
+       <div class="role-pill"><span class="role-dot"></span>Network Engineers</div>
+       <div class="role-pill"><span class="role-dot"></span>ERP Consultants</div>
+       <div class="role-pill"><span class="role-dot"></span>UX/UI Designers</div>
+       <div class="role-pill"><span class="role-dot"></span>CTO / VP Eng (Interim)</div>
+     </div>
+   </div>
+ </div>
+</section>
+ 
+<!-- INDUSTRIES -->
+<section class="industries fade-up" id="industries">
+ <div class="industries-header">
+   <div>
+     <div class="section-tag">Industries</div>
+     <h2>Deep Expertise Across Key Sectors</h2>
+   </div>
+   <p class="industries-intro">
+     We don't just understand technology — we understand your industry. Our consultants carry domain expertise that lets us deliver solutions that actually fit.
+   </p>
+ </div>
+ <div class="industries-list">
+   <div class="industry-item fade-up">
+     <div class="industry-icon">🏦</div>
+     <h4>Financial Services</h4>
+   </div>
+   <div class="industry-item fade-up">
+     <div class="industry-icon">🏥</div>
+     <h4>Healthcare & Life Sciences</h4>
+   </div>
+   <div class="industry-item fade-up">
+     <div class="industry-icon">🛒</div>
+     <h4>Retail & E-Commerce</h4>
+   </div>
+   <div class="industry-item fade-up">
+     <div class="industry-icon">🏭</div>
+     <h4>Manufacturing</h4>
+   </div>
+   <div class="industry-item fade-up">
+     <div class="industry-icon">🏛️</div>
+     <h4>Government & Public Sector</h4>
+   </div>
+   <div class="industry-item fade-up">
+     <div class="industry-icon">📡</div>
+     <h4>Telecommunications</h4>
+   </div>
+   <div class="industry-item fade-up">
+     <div class="industry-icon">⚡</div>
+     <h4>Energy & Utilities</h4>
+   </div>
+   <div class="industry-item fade-up">
+     <div class="industry-icon">🚀</div>
+     <h4>Technology & SaaS</h4>
+   </div>
+ </div>
+</section>
+ 
+<!-- WHY US -->
+<section class="why fade-up" id="about">
+ <div class="why-inner">
+   <div>
+     <div class="section-tag">Why NexCore</div>
+     <h2>Outcomes Over Outputs</h2>
+     <p class="why-desc">
+       We measure success in business results, not deliverables. Our consultants become embedded partners who care about your mission as much as you do.
+     </p>
+     <div class="features-list">
+       <div class="feature-item">
+         <div class="feature-check">✓</div>
+         <p><strong>Senior-level practitioners only.</strong> All engagements are staffed by consultants with 8+ years of hands-on experience — never juniors learning on the job.</p>
+       </div>
+       <div class="feature-item">
+         <div class="feature-check">✓</div>
+         <p><strong>Fixed-fee project models available.</strong> Transparency in cost and scope from day one. No surprise invoices, no scope creep.</p>
+       </div>
+       <div class="feature-item">
+         <div class="feature-check">✓</div>
+         <p><strong>Guaranteed placement quality.</strong> If a placed candidate doesn't work out within 90 days, we replace them at no additional charge.</p>
+       </div>
+       <div class="feature-item">
+         <div class="feature-check">✓</div>
+         <p><strong>Nationwide coverage.</strong> On-site presence in 22 metro areas with remote capabilities everywhere else.</p>
+       </div>
+     </div>
+   </div>
+   <div>
+     <div class="metrics-grid">
+       <div class="metric-box">
+         <div class="metric-big">48<span>hr</span></div>
+         <div class="metric-desc">Average time to first candidate presentation</div>
+       </div>
+       <div class="metric-box">
+         <div class="metric-big">94<span>%</span></div>
+         <div class="metric-desc">Client satisfaction score (2024)</div>
+       </div>
+       <div class="metric-box">
+         <div class="metric-big">12<span>k</span></div>
+         <div class="metric-desc">Vetted IT professionals in our network</div>
+       </div>
+       <div class="metric-box">
+         <div class="metric-big">3<span>x</span></div>
+         <div class="metric-desc">Faster hiring vs. traditional recruiting</div>
+       </div>
+     </div>
+   </div>
+ </div>
+</section>
+ 
+<!-- TESTIMONIALS -->
+<section class="testimonials fade-up">
+ <div class="section-tag-center">Client Stories</div>
+ <h2>What Our Clients Say</h2>
+ <p class="t-sub">Trusted by growing startups and Fortune 500 enterprises alike.</p>
+ <div class="testimonials-grid">
+   <div class="t-card fade-up">
+     <div class="t-quote">"</div>
+     <p class="t-text">NexCore placed three senior engineers within two weeks when we were facing a critical product deadline. The quality was exceptional — these engineers integrated seamlessly and shipped on time.</p>
+     <div class="t-author">
+       <div class="t-avatar">MR</div>
+       <div>
+         <div class="t-name">Marcus Reynolds</div>
+         <div class="t-role">CTO, Fintech Startup</div>
+       </div>
+     </div>
+   </div>
+   <div class="t-card fade-up">
+     <div class="t-quote">"</div>
+     <p class="t-text">Their cloud migration team reduced our AWS costs by 38% while improving uptime. They didn't just execute — they taught our internal team along the way. That's rare.</p>
+     <div class="t-author">
+       <div class="t-avatar">SP</div>
+       <div>
+         <div class="t-name">Sarah Park</div>
+         <div class="t-role">VP Engineering, Healthcare SaaS</div>
+       </div>
+     </div>
+   </div>
+   <div class="t-card fade-up">
+     <div class="t-quote">"</div>
+     <p class="t-text">We've worked with NexCore for 4 years across multiple engagements. They understand our domain, move fast, and consistently deliver. They feel like an extension of our team.</p>
+     <div class="t-author">
+       <div class="t-avatar">JK</div>
+       <div>
+         <div class="t-name">James Kim</div>
+         <div class="t-role">Director of IT, Global Retailer</div>
+       </div>
+     </div>
+   </div>
+ </div>
+</section>
+ 
+<!-- CTA -->
+<div class="cta-section fade-up" id="contact">
+ <div>
+   <h2>Ready to Build Something Great?</h2>
+ </div>
+ <div>
+   <p>Whether you need a strategic consulting partner or specialized talent, we're ready to help. Let's start with a 30-minute conversation.</p>
+   <a href="mailto:hello@nexcoresolutions.com" class="btn-white">Schedule a Call →</a>
+ </div>
+</div>
+ 
+<!-- FOOTER -->
+<footer>
+ <div class="footer-top">
+   <div class="footer-brand">
+     <a href="#" class="logo">UMS GLOBAL CONSULTING<span style="color:var(--accent)">PVT LTD</span></a>
+     <p>IT consulting and staffing solutions for organizations that can't afford to slow down.</p>
+   </div>
+   <div class="footer-col">
+     <h5>Services</h5>
+     <ul>
+       <li><a href="#">Cloud Migration</a></li>
+       <li><a href="#">Cybersecurity</a></li>
+       <li><a href="#">DevOps</a></li>
+       <li><a href="#">AI & Data</a></li>
+       <li><a href="#">Managed IT</a></li>
+     </ul>
+   </div>
+   <div class="footer-col">
+     <h5>Staffing</h5>
+     <ul>
+       <li><a href="#">Contract Staffing</a></li>
+       <li><a href="#">Direct Hire</a></li>
+       <li><a href="#">Executive Search</a></li>
+       <li><a href="#">Team Augmentation</a></li>
+     </ul>
+   </div>
+   <div class="footer-col">
+     <h5>Company</h5>
+     <ul>
+       <li><a href="#">About Us</a></li>
+       <li><a href="#">Case Studies</a></li>
+       <li><a href="#">Careers</a></li>
+       <li><a href="#">Contact</a></li>
+       <li><a href="#">Privacy Policy</a></li>
+     </ul>
+   </div>
+ </div>
+ <div class="footer-bottom">
+   <span>© 2025 UMS GLOBAL CONSULTING-PVT LTD, Inc. All rights reserved.</span>
+   <span>hello@UMS GLOBAL CONSULTING.com · 1-800-</span>
+ </div>
+</footer>
+ 
+<script>
+ // Custom cursor
+ const cursor = document.getElementById('cursor');
+ const ring = document.getElementById('cursorRing');
+ let mx = 0, my = 0, rx = 0, ry = 0;
+ document.addEventListener('mousemove', e => {
+   mx = e.clientX; my = e.clientY;
+   cursor.style.left = mx - 6 + 'px';
+   cursor.style.top = my - 6 + 'px';
+ });
+ function animateRing() {
+   rx += (mx - rx - 18) * 0.12;
+   ry += (my - ry - 18) * 0.12;
+   ring.style.left = rx + 'px';
+   ring.style.top = ry + 'px';
+   requestAnimationFrame(animateRing);
+ }
+ animateRing();
+ document.querySelectorAll('a, button').forEach(el => {
+   el.addEventListener('mouseenter', () => cursor.style.transform = 'scale(2.5)');
+   el.addEventListener('mouseleave', () => cursor.style.transform = 'scale(1)');
+ });
+ 
+ // Scroll animations
+ const observer = new IntersectionObserver(entries => {
+   entries.forEach((e, i) => {
+     if (e.isIntersecting) {
+       setTimeout(() => e.target.classList.add('visible'), i * 80);
+     }
+   });
+ }, { threshold: 0.1 });
+ document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
